@@ -4,7 +4,14 @@ import { m } from "framer-motion";
 import { User } from "lucide-react";
 import Image from "next/image";
 
-const teamMembers = [
+interface TeamMember {
+  name: string;
+  role: string;
+  image: string;
+  members?: string[];
+}
+
+const teamMembers: TeamMember[] = [
   {
     name: "Mr. Narayana S",
     role: "Founder",
@@ -44,11 +51,13 @@ const teamMembers = [
     name: "QC Team",
     role: "Quality Control",
     image: "/images/ProfileImages/qc team.jpg",
+    members: ["Mr. Rahuman", "Mr. Vasanth", "Mr. Natraj"],
   },
   {
     name: "Admin & HR Team",
     role: "Administration & Human Resources",
     image: "/images/ProfileImages/Admin & HR team.jpg",
+    members: ["Mrs. Rajeshwari", "Mrs. Parameshwari", "Mrs. Devi"],
   },
 ];
 
@@ -108,6 +117,11 @@ export default function Team() {
                 <p className="text-xs sm:text-sm font-semibold text-sky-600 mt-0.5 leading-tight">
                   {member.role}
                 </p>
+                {member.members && (
+                  <p className="text-xs text-slate-600 font-medium mt-1.5 leading-relaxed">
+                    {member.members.join(", ")}
+                  </p>
+                )}
               </div>
             </m.div>
           ))}
